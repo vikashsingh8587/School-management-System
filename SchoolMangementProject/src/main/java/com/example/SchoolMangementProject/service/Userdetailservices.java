@@ -19,8 +19,8 @@ public class Userdetailservices implements UserDetailsService {
     private UserRepo userRepo;
 
     @Override
-    public UserDetails loadUserByUsername(String username){
-        User user= userRepo.findByUserId(username).orElseThrow(()->new UsernameNotFoundException("username not fournt"+ username));
+    public UserDetails loadUserByUsername(String userId){
+        User user= userRepo.findByUserId(userId).orElseThrow(()->new UsernameNotFoundException("username not fournt"+ userId));
         return  new org.springframework.security.core.userdetails.User(
                 user.getUserId(),
                 user.getPassword(),

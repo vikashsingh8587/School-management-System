@@ -4,12 +4,13 @@ package com.example.SchoolMangementProject.service;
 
 import com.example.SchoolMangementProject.entity.Attendance;
 import com.example.SchoolMangementProject.repo.AttendenceRepository;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
-
+@Data
 @Service
 @RequiredArgsConstructor
 public class AttendanceService {

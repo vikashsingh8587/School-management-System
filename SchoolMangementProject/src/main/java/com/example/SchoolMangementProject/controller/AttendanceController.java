@@ -6,11 +6,12 @@ import com.example.SchoolMangementProject.entity.Attendance;
 import com.example.SchoolMangementProject.service.AttendanceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
-
+@Controller
 @RestController
 @RequestMapping("/api/attendances")
 @RequiredArgsConstructor

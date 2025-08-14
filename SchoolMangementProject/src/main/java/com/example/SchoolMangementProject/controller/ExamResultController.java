@@ -6,10 +6,11 @@ import com.example.SchoolMangementProject.entity.ExamResult;
 import com.example.SchoolMangementProject.service.ExamResultService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@Controller
 @RestController
 @RequestMapping("/api/results")
 @RequiredArgsConstructor

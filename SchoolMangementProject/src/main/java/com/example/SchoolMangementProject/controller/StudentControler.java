@@ -7,6 +7,7 @@ import com.example.SchoolMangementProject.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @Controller
@@ -29,10 +31,15 @@ public class StudentControler {
 
 
     // Create new student
-    @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/create-student")
-    public ResponseEntity<Student> createStudent(@RequestPart("student") Student student, @RequestPart("photo") MultipartFile photo)throws  Exception {
-        return ResponseEntity.ok(studentService.createStudent(student,photo));
+
+    @PostMapping(value = "/create-student", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Student> createStudent( @RequestParam("student") Student student, @RequestParam("photo") MultipartFile photo) throws Exception {
+       try{
+           System.out.println("in create controller");
+           return ResponseEntity.ok(studentService.createStudent(student,photo));
+       } catch (Exception e) {
+           throw new RuntimeException(e);
+       }
     }
 
     // Get all students
@@ -43,7 +50,8 @@ public class StudentControler {
     }
 
     // Get student by ID
-    @PreAuthorize("hasRole('ADMIN','TEACHER')")
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
+
     @GetMapping("/{id}")
     public ResponseEntity<?> getStudentById(@PathVariable String id) {
 
@@ -55,9 +63,10 @@ public class StudentControler {
         return ResponseEntity.ok(studentService.getStudentById(id));
 
     }
-    @PreAuthorize("hasRole('ADMIN','TEACHER')")
-    @GetMapping("/profile")
-    public ResponseEntity<?> getStudentProfile(String id) {
+    @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
+
+    @GetMapping("/profile/{id}")
+    public ResponseEntity<?> getStudentProfile( @PathVariable String id) {
 
         return ResponseEntity.ok(studentService.getStudentById(id));
 

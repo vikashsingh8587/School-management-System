@@ -2,12 +2,13 @@ package com.example.SchoolMangementProject.service;
 
 import com.example.SchoolMangementProject.entity.Admin;
 import com.example.SchoolMangementProject.repo.AdminRepository;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+@Data
 @Service
 @RequiredArgsConstructor
 public class AdminService {

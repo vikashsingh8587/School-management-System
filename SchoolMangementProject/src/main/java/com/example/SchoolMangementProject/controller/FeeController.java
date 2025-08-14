@@ -6,10 +6,11 @@ import com.example.SchoolMangementProject.entity.Fee;
 import com.example.SchoolMangementProject.service.FeeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@Controller
 @RestController
 @RequestMapping("/api/fees")
 @RequiredArgsConstructor

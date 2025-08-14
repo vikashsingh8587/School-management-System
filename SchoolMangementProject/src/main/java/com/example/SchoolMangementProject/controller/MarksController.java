@@ -4,10 +4,11 @@ import com.example.SchoolMangementProject.entity.Marks;
 import com.example.SchoolMangementProject.service.MarksService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@Controller
 @RestController
 @RequestMapping("/api/marks")
 @RequiredArgsConstructor

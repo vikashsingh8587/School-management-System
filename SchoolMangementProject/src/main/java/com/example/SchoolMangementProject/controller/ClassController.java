@@ -15,6 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/class")
+
 public class ClassController {
 
  @Autowired

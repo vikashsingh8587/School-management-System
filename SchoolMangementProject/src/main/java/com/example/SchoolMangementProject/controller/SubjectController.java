@@ -3,15 +3,17 @@ package com.example.SchoolMangementProject.controller;
 import com.example.SchoolMangementProject.entity.Subject;
 import com.example.SchoolMangementProject.service.SubjectService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@Controller
 @RequestMapping("/api/subjects")
 @RequiredArgsConstructor
 public class SubjectController {
-
+    @Autowired
     private final SubjectService subjectService;
 
     @GetMapping
