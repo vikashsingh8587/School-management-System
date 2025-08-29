@@ -1,6 +1,7 @@
-package com.example.SchoolMangementProject.repo;
+package com.example.SchoolMangementProject.repo.studentRepo;
 
-import com.example.SchoolMangementProject.entity.Student;
+import com.example.SchoolMangementProject.entity.student.Student;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -8,6 +9,7 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
+@Slf4j
 public class StudentRepoClass {
     @Autowired
     private MongoTemplate mongoTemplate;
@@ -18,8 +20,13 @@ public class StudentRepoClass {
 
    }
    public  Student findByUserId(String id){
+       log.info("Looking for userId "+ id);
+
        Query query =new Query(Criteria.where("userId").is(id));
-       return  mongoTemplate.findOne(query,Student.class);
+       log.info("hy in mongo class student");
+       Student student=mongoTemplate.findOne(query, Student.class);
+       log.info(String.valueOf(student));
+       return  student;
 
    }
     public  Boolean deleteStudent(String id){

@@ -1,5 +1,6 @@
 package com.example.SchoolMangementProject.entity;
 
+import com.example.SchoolMangementProject.entity.student.Student;
 import com.mongodb.lang.NonNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,6 +25,6 @@ public class User {
 
 
 @DBRef
-    private  Student student;
+    private Student student;
 
 }

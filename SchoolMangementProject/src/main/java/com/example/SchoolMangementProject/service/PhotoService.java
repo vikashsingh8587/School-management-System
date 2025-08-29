@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 @Data
 @Service
@@ -19,8 +20,8 @@ public class PhotoService {
 private  SequenceGenerator sequenceGenerator;
 
 
-
-    public Photo savePhoto(MultipartFile file) throws Exception {
+@Transactional
+    public String savePhoto(MultipartFile file) throws Exception {
         Photo photo = new Photo();
         photo.setName(file.getOriginalFilename());
         photo.setContentType(file.getContentType());
@@ -29,7 +30,7 @@ private  SequenceGenerator sequenceGenerator;
         String ids= String.format("PH%03d",seq);
         photo.setId(ids);
         Photo savedPhoto = photoRepository.save(photo);
-        return savedPhoto;
+        return ids;
     }
 
     public Photo getPhoto(String id) {

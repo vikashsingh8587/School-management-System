@@ -2,24 +2,25 @@ package com.example.SchoolMangementProject.controller;
 
 
 
-import com.example.SchoolMangementProject.entity.Student;
+import com.example.SchoolMangementProject.dto.studentdto.StudentDTO;
+import com.example.SchoolMangementProject.dto.studentdto.StudentDTOout;
+import com.example.SchoolMangementProject.entity.student.SemesterResult;
+import com.example.SchoolMangementProject.entity.student.Student;
 import com.example.SchoolMangementProject.service.StudentService;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.List;
-
+@Slf4j
 @Controller
 @RestController
 @RequestMapping("/api/students")
@@ -33,14 +34,33 @@ public class StudentControler {
     // Create new student
 
     @PostMapping(value = "/create-student", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<Student> createStudent( @RequestParam("student") Student student, @RequestParam("photo") MultipartFile photo) throws Exception {
+    public ResponseEntity<Student> createStudent( @RequestPart("student") String student, @RequestPart("photo") MultipartFile photo) throws Exception {
        try{
            System.out.println("in create controller");
-           return ResponseEntity.ok(studentService.createStudent(student,photo));
+           ObjectMapper objectMapper = new ObjectMapper();
+           StudentDTO st = objectMapper.readValue(student, StudentDTO.class);
+           return ResponseEntity.ok(studentService.createStudent(st,photo));
        } catch (Exception e) {
            throw new RuntimeException(e);
        }
     }
+//    @PostMapping("/{studentId}/semesters")
+//    public ResponseEntity<SemesterResult> addSemester(@PathVariable String studentId, @RequestBody SemesterResult semesterResult) {
+//        try {
+//            return new ResponseEntity<>(studentService.addSemesterResult(studentId, semesterResult), HttpStatus.CREATED);
+//        } catch (RuntimeException e) {
+//            return ResponseEntity.notFound().build();
+//        }
+//    }
+
+//    // Student ko delete karein
+//    @DeleteMapping("/{studentId}")
+//    public ResponseEntity<Void> deleteStudent(@PathVariable String studentId) {
+//        studentService.deleteStudent(studentId);
+//        return ResponseEntity.noContent().build();
+//    }
+
+
 
     // Get all students
     @PreAuthorize("hasRole('ADMIN')")
@@ -53,9 +73,10 @@ public class StudentControler {
     @PreAuthorize("hasAnyRole('ADMIN','TEACHER')")
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getStudentById(@PathVariable String id) {
-
-        return ResponseEntity.ok(studentService.getStudentById(id));
+    public ResponseEntity<StudentDTOout> getStudentById(@PathVariable String id) {
+log.info("hy in get profile ");
+log.info("user id in controller"+id);
+        return ResponseEntity.ok(studentService.getStudent(id));
     }
     @GetMapping("/profile")
     public ResponseEntity<?> getStudentProfile() {
@@ -72,18 +93,12 @@ public class StudentControler {
 
     }
     // Update student by ID
-    @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable String id, @RequestBody Student student) {
-        return ResponseEntity.ok(studentService.updateStudent(id, student));
-    }
+//    @PreAuthorize("hasRole('ADMIN')")
+//    @PutMapping("/{id}")
+//    public ResponseEntity<Student> updateStudent(@PathVariable String id, @RequestBody Student student) {
+//        return ResponseEntity.ok(studentService.updateStudent(id, student));
+//    }
 
-    // Delete student by ID
-    @PreAuthorize("hasRole('ADMIN')")
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteStudent(@PathVariable String id) {
-        studentService.deleteStudent(id);
-        return ResponseEntity.noContent().build();
-    }
+
 }
 

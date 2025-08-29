@@ -1,22 +1,21 @@
-package com.example.SchoolMangementProject.service;
+package com.example.SchoolMangementProject.service.user;
 
 import com.example.SchoolMangementProject.dto.Login_Request;
 import com.example.SchoolMangementProject.dto.Login_reponse;
-import com.example.SchoolMangementProject.entity.Role;
 import com.example.SchoolMangementProject.entity.User;
 import com.example.SchoolMangementProject.repo.UserRepo;
+import com.example.SchoolMangementProject.service.EmailVerify;
+import com.example.SchoolMangementProject.service.SequenceGenerator;
 import com.example.SchoolMangementProject.utility.JWT;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-import java.util.stream.Collectors;
-
+@Slf4j
 @Service
 public class UserService {
     @Autowired
@@ -25,7 +24,7 @@ public class UserService {
     private PasswordEncoder passwordEncoder;
 
     @Autowired
-    private  EmailVerify email;
+    private EmailVerify email;
 
     @Autowired
     private AuthenticationManager authenticationManager;
@@ -36,7 +35,7 @@ public class UserService {
     @Autowired
     private JWT jwt;
     @Autowired
-    private  SequenceGenerator sequenceGenerator;
+    private SequenceGenerator sequenceGenerator;
 
 
     public Boolean  saveNewUser(User user){
@@ -66,6 +65,7 @@ public class UserService {
 
     public  Login_reponse LogInUser(Login_Request login_request){
         try{
+            log.info("logging start");
            //authentication mangaer user of verifed karta ha ki jo userid or password diya hu wo sahi h ya glt
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(login_request.getUserId(),login_request.getPassword()));
             System.out.println("hello");

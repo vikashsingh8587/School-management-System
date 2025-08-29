@@ -1,4 +1,4 @@
-package com.example.SchoolMangementProject.service;
+package com.example.SchoolMangementProject.service.user;
 
 import com.example.SchoolMangementProject.entity.User;
 import com.example.SchoolMangementProject.repo.UserRepo;
@@ -10,7 +10,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor

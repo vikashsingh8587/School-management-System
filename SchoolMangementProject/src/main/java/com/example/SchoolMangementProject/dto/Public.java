@@ -1,10 +1,9 @@
 package com.example.SchoolMangementProject.dto;
 
 
-import com.example.SchoolMangementProject.entity.Teacher;
 import com.example.SchoolMangementProject.entity.User;
 
-import com.example.SchoolMangementProject.service.UserService;
+import com.example.SchoolMangementProject.service.user.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;

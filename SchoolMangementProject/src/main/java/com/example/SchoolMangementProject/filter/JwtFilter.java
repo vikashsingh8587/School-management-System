@@ -1,15 +1,14 @@
 package com.example.SchoolMangementProject.filter;
 
-import com.example.SchoolMangementProject.service.Userdetailservices;
+import com.example.SchoolMangementProject.service.user.Userdetailservices;
 import com.example.SchoolMangementProject.utility.JWT;
-import io.jsonwebtoken.Jwt;
+
 import java.io.IOException;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;

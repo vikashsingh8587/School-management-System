@@ -1,7 +1,7 @@
 package com.example.SchoolMangementProject.controller;
 
-import com.example.SchoolMangementProject.entity.Subject;
-import com.example.SchoolMangementProject.service.SubjectService;
+import com.example.SchoolMangementProject.entity.subject.Subject;
+import com.example.SchoolMangementProject.service.subject.SubjectService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
